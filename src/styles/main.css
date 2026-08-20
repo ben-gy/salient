@@ -851,12 +851,23 @@ body {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 8px;
-    padding: 6px;
+    gap: 6px;
+    padding: 4px;
   }
+  /* EVERY VERTICAL PIXEL GOES TO THE BOARD HERE. Sixteen rows need 288px to stay above the 18px
+   * legibility floor, and a 450px-tall window has only 450 to give: with the full-height coach line
+   * and the usual bar margins the host measured 232px, the board clamped to its floor at 288, and
+   * it overflowed its own container. The reserved space is trimmed rather than the board. */
   .tonn {
     width: 100%;
     order: 0;
+    height: 14px;
+    margin: 2px 4px 0;
+  }
+  .tonn .tl,
+  .tonn .tr {
+    line-height: 14px;
+    font-size: 10px;
   }
   .board-host {
     flex: 1 1 auto;
@@ -865,13 +876,36 @@ body {
   }
   .hud {
     order: 2;
-    width: 260px;
+    width: 248px;
     margin: 0;
     justify-content: center;
+    border-radius: 12px;
   }
   .coach {
     order: 3;
     width: 100%;
-    min-height: 1.4em;
+    min-height: 0;
+    margin: 0 6px;
+    font-size: 12px;
+  }
+  .coach:empty {
+    display: none;
+  }
+}
+
+/* A SHORT WINDOW THAT IS NOT WIDE (a small laptop, a phone in landscape under 720px) gets the same
+ * treatment vertically, still stacked. Without it the board is squeezed by chrome it does not need. */
+@media (max-height: 560px) {
+  .coach:empty {
+    display: none;
+  }
+  .tonn {
+    height: 14px;
+    margin: 2px 6px 0;
+  }
+  .tonn .tl,
+  .tonn .tr {
+    line-height: 14px;
+    font-size: 10px;
   }
 }
